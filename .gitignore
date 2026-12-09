@@ -1,0 +1,13 @@
+node_modules/
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+api/data/*
+!api/data/.gitkeep
+dist/
+
+# Personal planning notes and unused files: kept locally, never published
+PROJECT_PLAN.md
+lib/
