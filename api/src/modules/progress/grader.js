@@ -2,36 +2,60 @@ const { Worker } = require('node:worker_threads');
 
 // Server-side grading of user code. The code never runs on the main thread:
 // it runs inside a worker thread (killed after a hard timeout, memory capped,
-// empty environment) and inside a vm context with string code generation
-// disabled, which blocks the usual constructor.constructor("return process") escape.
-// For a public production service, run this in a container or microVM as well.
+// empty environment) and inside a vm context that has a null-prototype global and
+// string code generation disabled. Arguments are passed as a JSON string and parsed
+// inside the context, so no host-realm object can be reached from user code.
+// node:vm is NOT a hard security boundary. For a public service, also run this worker
+// in a container with no network and no secrets.
 
+// Strict mode matters: in a strict caller, a sloppy user function sees `arguments.callee.caller`
+// as null, so a thrown object with a getter cannot climb back into this host code.
 const WORKER_SOURCE = `
+'use strict';
 const { parentPort, workerData } = require('node:worker_threads');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const { code, functionName, tests, perTestMs } = workerData;
+const OPTIONS = { codeGeneration: { strings: false, wasm: false } };
 const results = [];
+
+if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(functionName)) throw new Error('bad function name');
+
+// Runs inside the VM, so JSON.parse, the arguments and the result all belong to the VM realm.
+const RUNNER =
+  '(function () {' +
+  '  try {' +
+  '    return JSON.stringify({ ok: true, value: ' + functionName + '.apply(undefined, __args) });' +
+  '  } catch (e) {' +
+  '    return JSON.stringify({ ok: false, error: String(e && e.message) });' +
+  '  }' +
+  '})()';
 
 for (const test of tests) {
   try {
-    const context = vm.createContext(
-      { __args: JSON.parse(JSON.stringify(test.input)) },
-      { codeGeneration: { strings: false, wasm: false } }
-    );
+    // A null-prototype sandbox means the VM global has no host Object.prototype behind it,
+    // and the arguments enter as a string and are parsed INSIDE, so no host object enters the VM.
+    const context = vm.createContext(Object.create(null), OPTIONS);
+    vm.runInContext('var __args = JSON.parse(' + JSON.stringify(JSON.stringify(test.input)) + ');', context, { timeout: perTestMs });
     vm.runInContext(code, context, { timeout: perTestMs });
-    const json = vm.runInContext(
-      'JSON.stringify({ value: ' + functionName + '(...__args) })',
-      context,
-      { timeout: perTestMs }
-    );
-    const actual = JSON.parse(json).value;
+    const json = vm.runInContext(RUNNER, context, { timeout: perTestMs });
+    if (typeof json !== 'string') {
+      results.push({ passed: false, error: 'Your code returned an unreadable result.' });
+      continue;
+    }
+    const outcome = JSON.parse(json);
+    if (!outcome.ok) {
+      results.push({ passed: false, error: outcome.error.slice(0, 200) });
+      continue;
+    }
     let passed = true;
-    try { assert.deepStrictEqual(actual, test.expected); } catch { passed = false; }
-    results.push({ passed, actual: passed ? undefined : actual });
+    try { assert.deepStrictEqual(outcome.value, test.expected); } catch { passed = false; }
+    results.push({ passed, actual: passed ? undefined : outcome.value });
   } catch (error) {
-    results.push({ passed: false, error: String(error && error.message || error).slice(0, 200) });
+    let message = 'Your code could not run.';
+    try { if (typeof error.message === 'string') message = error.message.slice(0, 200); } catch { /* hostile getter */ }
+    results.push({ passed: false, error: message });
   }
 }
 parentPort.postMessage(results);
