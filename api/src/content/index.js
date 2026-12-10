@@ -16,6 +16,10 @@ const questionFiles = [
   require('./dsa'),
   require('./react'),
   require('./node-js'),
+  require('./node-structure'),
+  require('./node-express'),
+  require('./node-fastify'),
+  require('./node-nest'),
   require('./sql'),
   require('./mongodb'),
 ];

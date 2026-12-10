@@ -99,6 +99,10 @@ const tracks = [
     topics: [
       { slug: 'node-core', title: 'Node Core', description: 'Event loop, modules, streams, async patterns.' },
       { slug: 'node-backend', title: 'Backend with Node', description: 'Middleware, errors, auth, performance.' },
+      { slug: 'project-structure', title: 'Folder Structure & Architecture', description: 'Controller, service, repository, middleware, DTOs and how to lay out a project.' },
+      { slug: 'express', title: 'Express.js', description: 'Routing, middleware, error handling and structure for Express apps.' },
+      { slug: 'fastify', title: 'Fastify', description: 'Plugins, encapsulation, schemas, hooks, decorators and performance.' },
+      { slug: 'nestjs', title: 'NestJS', description: 'Modules, controllers, providers, DI, pipes, guards and interceptors.' },
     ],
   },
   {
