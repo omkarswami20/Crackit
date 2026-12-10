@@ -138,6 +138,28 @@ const cards = {
     ['NLP', 'Natural Language Processing', 'The field of making computers understand and work with human language.', 'Translation, sentiment analysis, chatbots.', 'easy'],
     ['RLHF', 'Reinforcement Learning from Human Feedback', 'A training step where humans rate model answers and the model is tuned to prefer the better ones. It helps make assistants more helpful and safer.', 'Part of how chat assistants are tuned to follow instructions.', 'hard'],
   ],
+  'cloud-linux-hosting': [
+    ['SSH', 'Secure Shell', 'An encrypted protocol for logging in to and running commands on a remote machine, on port 22 by default.', 'ssh ubuntu@203.0.113.10', 'easy'],
+    ['SFTP', 'SSH File Transfer Protocol', 'Secure file transfer that runs over an SSH connection.', 'sftp ubuntu@server then put build.zip', 'medium'],
+    ['VPS', 'Virtual Private Server', 'A virtual machine you rent with your own resources and root access.', 'A small DigitalOcean droplet or AWS Lightsail instance.', 'easy'],
+    ['VM', 'Virtual Machine', 'A software computer, with its own operating system, running on shared physical hardware.', 'An EC2 instance is a VM.', 'easy'],
+    ['EC2', 'Elastic Compute Cloud', 'The AWS service for renting virtual servers.', 'Launch an Ubuntu EC2 instance to host your API.', 'easy'],
+    ['S3', 'Simple Storage Service', 'AWS object storage for files in buckets, cheap and very durable.', 'Store user uploads and static website files.', 'easy'],
+    ['RDS', 'Relational Database Service', 'AWS managed SQL databases with automatic backups and patching.', 'A managed PostgreSQL database.', 'medium'],
+    ['VPC', 'Virtual Private Cloud', 'Your own isolated virtual network inside a cloud provider, with subnets and firewall rules.', 'Put the database in a private subnet of your VPC.', 'medium'],
+    ['IAM', 'Identity and Access Management', 'The service and practice of controlling who can do what on which cloud resource.', 'A role that can only read one S3 bucket.', 'medium'],
+    ['FaaS', 'Function as a Service', 'Serverless computing where you deploy single functions that run on demand.', 'AWS Lambda.', 'medium'],
+    ['K8s', 'Kubernetes', 'An open-source system that runs, scales and heals containers across many machines.', 'Run 10 copies of your API and replace any that crash.', 'medium'],
+    ['VPN', 'Virtual Private Network', 'An encrypted tunnel that lets you reach a private network, or hides your traffic, over the public internet.', 'A developer connects to the office network from home.', 'easy'],
+    ['IaC', 'Infrastructure as Code', 'Describing servers and cloud resources in files that can be versioned and reapplied, instead of clicking in a console.', 'Terraform or AWS CloudFormation.', 'medium'],
+    ['CI', 'Continuous Integration', 'Automatically building and testing every change as soon as it is pushed.', 'GitHub Actions runs npm test on each pull request.', 'easy'],
+    ['CD', 'Continuous Delivery / Continuous Deployment', 'Automatically preparing (delivery) or releasing (deployment) every change that passes the checks.', 'A merge to main deploys to production.', 'medium'],
+    ['CA', 'Certificate Authority', 'A trusted organisation that signs TLS certificates, proving a domain belongs to its owner.', "Let's Encrypt is a free CA.", 'medium'],
+    ['sudo', 'superuser do', 'A command that runs a single command with administrator (root) rights.', 'sudo systemctl restart nginx', 'easy'],
+    ['PID', 'Process ID', 'The number Linux gives to every running process, used to inspect or stop it.', 'kill 4321', 'easy'],
+    ['cron', 'chronos (the Greek word for time)', 'A Linux scheduler that runs commands at set times.', '0 2 * * * /srv/backup.sh runs every day at 2 am.', 'medium'],
+    ['SLO', 'Service Level Objective', 'An internal target for service quality, such as 99.9% of requests under 300 ms. An SLA is the promise made to customers.', 'Alert if the error rate breaks the SLO.', 'hard'],
+  ],
 };
 
 const slugify = (text) =>

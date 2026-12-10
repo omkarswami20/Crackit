@@ -186,9 +186,9 @@ test('GET /tracks returns tracks with counts', async () => {
   const res = await t.get('/tracks');
   assert.equal(res.statusCode, 200);
   const { tracks } = res.json();
-  assert.deepEqual(tracks.map((x) => x.slug), ['flashcards', 'javascript']);
+  assert.deepEqual(tracks.map((x) => x.slug), ['flashcards', 'javascript', 'rest-api', 'cloud', 'linux-ssh', 'hosting']);
   const flash = tracks.find((x) => x.slug === 'flashcards');
-  assert.equal(flash.topicCount, 6);
+  assert.equal(flash.topicCount, 7);
   assert.equal(flash.questions.byType.flashcard, flash.questions.total);
   const js = tracks.find((x) => x.slug === 'javascript');
   assert.equal(js.questions.byType.coding, 23);

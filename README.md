@@ -19,8 +19,12 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 
 | Track | Content |
 |---|---|
-| Flashcards & Full Forms | 121 cards across web, databases, JavaScript, security, engineering and AI terms |
+| Flashcards & Full Forms | 141 cards across web, databases, JavaScript, security, engineering, cloud/Linux/hosting and AI terms |
 | JavaScript | 8 concept questions and 23 coding questions (loops, logic, strings) with 121 test cases |
+| REST API | 10 concept questions: methods, status codes, URL design, pagination, security, caching and CORS |
+| Cloud Computing | 9 concept questions: IaaS/PaaS/SaaS, regions, AWS core services, scaling, serverless, IAM, Docker |
+| Linux & SSH | 9 concept questions: permissions, commands, pipes, systemd, users, SSH keys, tunnels, server hardening |
+| Hosting & Deployment | 8 concept questions: hosting types, DNS, HTTPS, Nginx, secrets, CI/CD, VPS deployment, monitoring |
 
 ## Tech stack
 

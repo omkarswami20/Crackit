@@ -8,6 +8,10 @@ const questionFiles = [
   require('./js-concepts'),
   require('./js-loops'),
   require('./js-strings'),
+  require('./rest-api'),
+  require('./cloud'),
+  require('./linux-ssh'),
+  require('./hosting'),
 ];
 
 function loadContent() {
