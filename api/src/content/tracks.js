@@ -59,6 +59,68 @@ const tracks = [
       { slug: 'deploy-and-operate', title: 'Deploy & Operate', description: 'Nginx, secrets, CI/CD, VPS deployment and monitoring.' },
     ],
   },
+  {
+    slug: 'logic-building',
+    title: 'Logic Building',
+    description: 'Patterns, output prediction and dry runs to train your thinking.',
+    topics: [
+      { slug: 'patterns', title: 'Pattern Printing (Coding)', description: 'Build star, number and shape patterns as strings.' },
+      { slug: 'output-prediction', title: 'Output Prediction', description: 'Read the code and say what it prints, then see why.' },
+      { slug: 'dry-run', title: 'Dry Run', description: 'Trace variables step by step like an interviewer expects.' },
+    ],
+  },
+  {
+    slug: 'dsa',
+    title: 'DSA',
+    description: 'Data structures and algorithms, written by hand.',
+    topics: [
+      { slug: 'arrays', title: 'Arrays', description: 'Traversal, prefix sums, in-place tricks.' },
+      { slug: 'strings-and-hashing', title: 'Strings & Hashing', description: 'Frequency maps, anagrams, sets.' },
+      { slug: 'two-pointers', title: 'Two Pointers', description: 'Sorted arrays, pairs, partitions.' },
+      { slug: 'sliding-window', title: 'Sliding Window', description: 'Fixed and variable windows.' },
+      { slug: 'trees', title: 'Trees', description: 'Binary trees given as level-order arrays.' },
+    ],
+  },
+  {
+    slug: 'react',
+    title: 'React & React Native',
+    description: 'Hooks, rendering, state, React Native and machine-coding rounds.',
+    topics: [
+      { slug: 'react-basics', title: 'React Basics', description: 'JSX, props, state, rendering, keys.' },
+      { slug: 'hooks', title: 'Hooks', description: 'useState, useEffect, useMemo, useRef and custom hooks.' },
+      { slug: 'react-native', title: 'React Native', description: 'Core components, layout, lists, navigation, performance.' },
+      { slug: 'machine-coding', title: 'Machine Coding', description: 'How to approach UI build rounds: todo, autocomplete, pagination.' },
+    ],
+  },
+  {
+    slug: 'node',
+    title: 'Node.js',
+    description: 'Event loop, async, streams, Express/Fastify and production habits.',
+    topics: [
+      { slug: 'node-core', title: 'Node Core', description: 'Event loop, modules, streams, async patterns.' },
+      { slug: 'node-backend', title: 'Backend with Node', description: 'Middleware, errors, auth, performance.' },
+    ],
+  },
+  {
+    slug: 'sql',
+    title: 'SQL, PostgreSQL & MySQL',
+    description: 'Queries, joins, indexes, transactions and the differences between engines.',
+    topics: [
+      { slug: 'sql-basics', title: 'SQL Basics', description: 'SELECT, joins, grouping, subqueries.' },
+      { slug: 'sql-advanced', title: 'Indexes & Transactions', description: 'Indexes, ACID, isolation, normalization, window functions.' },
+      { slug: 'postgresql', title: 'PostgreSQL', description: 'JSONB, MVCC, EXPLAIN, extensions.' },
+      { slug: 'mysql', title: 'MySQL', description: 'Engines, InnoDB, replication, differences from Postgres.' },
+    ],
+  },
+  {
+    slug: 'mongodb',
+    title: 'MongoDB',
+    description: 'Documents, queries, aggregation, indexing and schema design.',
+    topics: [
+      { slug: 'mongo-basics', title: 'MongoDB Basics', description: 'Documents, CRUD, operators.' },
+      { slug: 'mongo-advanced', title: 'Aggregation & Design', description: 'Aggregation pipeline, indexes, embedding vs referencing, sharding.' },
+    ],
+  },
 ];
 
 module.exports = { tracks };

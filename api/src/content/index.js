@@ -12,6 +12,12 @@ const questionFiles = [
   require('./cloud'),
   require('./linux-ssh'),
   require('./hosting'),
+  require('./logic'),
+  require('./dsa'),
+  require('./react'),
+  require('./node-js'),
+  require('./sql'),
+  require('./mongodb'),
 ];
 
 function loadContent() {

@@ -35,6 +35,10 @@ const schema = z.object({
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
   RATE_LIMIT_WINDOW: z.string().default('1 minute'),
 
+  // Optional AI feedback on written answers. Disabled when no key is set.
+  ANTHROPIC_API_KEY: z.string().optional(),
+  AI_MODEL: z.string().default('claude-sonnet-5-5'),
+
   // Set to true behind a proxy (Render) so rate limiting sees the real client IP.
   TRUST_PROXY: bool,
 });
@@ -51,6 +55,7 @@ function loadEnv(source = process.env) {
   }
   const env = result.data;
   if (env.TURSO_AUTH_TOKEN === '') env.TURSO_AUTH_TOKEN = undefined;
+  if (env.ANTHROPIC_API_KEY === '') env.ANTHROPIC_API_KEY = undefined;
   return env;
 }
 

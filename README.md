@@ -4,7 +4,7 @@
 
 Crackit is a self-hosted interview preparation platform for developers. Instead of reading answers, you type the solution, run the tests, and check your understanding of the concepts and full forms that interviewers expect you to say instantly.
 
-> Status: early development. The core platform (auth, content API, React app) works today. More question tracks are being added.
+> Status: feature-complete for the planned roadmap. Remaining work is environment setup, database hosting and deployment. See [docs/STATUS.md](docs/STATUS.md) for what is done and what is pending.
 
 ## Features
 
@@ -13,6 +13,9 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 - **Flashcards and full forms.** REST, JWT, CORS, ACID, DOM, SPA, MCP and more, with a plain-language meaning for each.
 - **Safe code execution.** Your code runs in a browser Web Worker with a timeout, never on the server, so an infinite loop cannot hurt anything.
 - **Verified content.** Every coding solution is executed against its own test cases when the content is seeded. A wrong solution or test blocks the seed.
+- **Server-side grading.** Press Submit and the API runs your code against every test, including hidden ones, in a worker thread with a time limit. Hidden test data is never sent back.
+- **Progress, streaks and spaced repetition.** Rate how well you knew each answer; the API schedules the next review (SM-2 style), tracks your daily streak and builds a daily plan.
+- **Optional AI feedback** on written answers (off unless `ANTHROPIC_API_KEY` is set).
 - **Light and dark themes**, responsive layout for phone and desktop.
 
 ### What is seeded today
@@ -20,11 +23,19 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 | Track | Content |
 |---|---|
 | Flashcards & Full Forms | 141 cards across web, databases, JavaScript, security, engineering, cloud/Linux/hosting and AI terms |
-| JavaScript | 8 concept questions and 23 coding questions (loops, logic, strings) with 121 test cases |
-| REST API | 10 concept questions: methods, status codes, URL design, pagination, security, caching and CORS |
+| JavaScript | 8 concept and 23 coding questions (loops, logic, strings) |
+| REST API | 10 concept questions: methods, status codes, URL design, pagination, security, caching, CORS |
 | Cloud Computing | 9 concept questions: IaaS/PaaS/SaaS, regions, AWS core services, scaling, serverless, IAM, Docker |
-| Linux & SSH | 9 concept questions: permissions, commands, pipes, systemd, users, SSH keys, tunnels, server hardening |
-| Hosting & Deployment | 8 concept questions: hosting types, DNS, HTTPS, Nginx, secrets, CI/CD, VPS deployment, monitoring |
+| Linux & SSH | 9 concept questions: permissions, commands, pipes, systemd, users, SSH keys, tunnels, hardening |
+| Hosting & Deployment | 8 concept questions: hosting types, DNS, HTTPS, Nginx, secrets, CI/CD, VPS deploy, monitoring |
+| Logic Building | 10 pattern-printing coding questions, 12 output-prediction and 8 dry-run questions |
+| DSA | 27 coding questions: arrays, strings and hashing, two pointers, sliding window, trees |
+| React & React Native | 35 questions: basics, hooks, React Native, machine-coding rounds |
+| Node.js | 20 questions: event loop, async, streams, middleware, auth, production habits |
+| SQL, PostgreSQL & MySQL | 36 questions: SQL basics, indexes and transactions, PostgreSQL, MySQL |
+| MongoDB | 16 questions: basics, aggregation, indexing, schema design |
+
+Total: 12 tracks, 372 questions (60 coding with 295 test cases, 171 concept, 141 flashcards).
 
 ## Tech stack
 
@@ -132,6 +143,13 @@ All content routes require a logged-in user. Routes are versioned under `/api/v1
 | `GET /api/v1/questions/:id` | A question without its answer or solution |
 | `GET /api/v1/questions/:id/hints/:n` | One hint at a time |
 | `GET /api/v1/questions/:id/answer` | The answer or solution |
+| `POST /api/v1/questions/:id/review` | Rate a recall (`again`, `hard`, `good`, `easy`); schedules the next review |
+| `POST /api/v1/questions/:id/submit` | Grade code on the server against all tests (20 per minute) |
+| `GET /api/v1/progress/summary` | Streak, due count and progress per track |
+| `GET /api/v1/progress/statuses` | Status of every question the user has touched |
+| `GET /api/v1/progress/due` | Reviews due today or overdue |
+| `GET /api/v1/progress/daily-plan` | Due reviews plus new questions for today |
+| `GET /api/v1/ai/status`, `POST /api/v1/questions/:id/feedback` | Optional AI feedback on a written answer |
 
 ## Security notes
 
@@ -140,11 +158,12 @@ All content routes require a logged-in user. Routes are versioned under `/api/v1
 - Refresh tokens are random values. Only their **SHA-256 hash** is stored, and they are **rotated atomically**. Reusing an old token is detected and revokes the whole login family.
 - Role-based access control: 401 when not logged in, 403 when not allowed. The role is read from the database on every request.
 - helmet headers, a CORS allow-list, global and stricter auth rate limits, request size limits, and error responses that never expose internals.
+- Submitted code runs in a worker thread (hard timeout, memory cap, empty environment) inside a vm context with string code generation disabled. This is good for a personal or small deployment. For a public service, also run grading in a container or microVM.
 - Secrets live only in `.env` files, which are git-ignored.
 
 ## Content and seeding
 
-Content lives in `api/src/content/` as plain JavaScript files. Running `npm run seed`:
+Content lives in `api/src/content/` as plain JavaScript files, one file per track area (for example `dsa.js`, `sql.js`). Running `npm run seed`:
 
 1. validates every question (required fields, no duplicates, enough tests),
 2. runs each coding solution against its own tests in an isolated VM,
@@ -154,13 +173,15 @@ It never touches user accounts or progress. Questions removed from the files are
 
 ## Roadmap
 
-- Logic building track: pattern printing, output prediction and dry-run questions
-- DSA track (arrays, strings, hashing, two pointers, sliding window, trees)
-- React and React Native questions, plus machine-coding exercises
-- Node, SQL, PostgreSQL, MySQL and MongoDB questions
+Done:
+
+- Logic building, DSA, React and React Native, Node, SQL/PostgreSQL/MySQL, MongoDB tracks
+- REST API, Cloud Computing, Linux and SSH, Hosting and Deployment tracks
 - Progress tracking, spaced repetition, streaks and a daily plan
 - Server-side grading with hidden tests
 - Optional AI feedback on written answers
+
+Still to do (see [docs/STATUS.md](docs/STATUS.md) for details): environment and database setup, deployment, then hardening and nice-to-haves.
 
 ## License
 
