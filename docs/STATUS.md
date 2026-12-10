@@ -1,47 +1,49 @@
 # Project status
 
-Last updated: 2026-12-11
+Last updated: 2026-12-11. The master plan is in `PROJECT_PLAN.md`. This file is a short summary.
 
-## Completed chunks
+Numbers: 12 tracks, 42 topics, **444 questions** (60 coding with 295 test cases, 243 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Two local commits exist (`62f0a86`, `7ea1d06`); nothing is pushed or deployed.
 
-| # | Chunk | Notes |
-|---|---|---|
-| 1 | Core platform | Fastify API, layered routes/service/repository, React app, themes |
-| 2 | Auth | bcrypt, JWT access tokens, rotating hashed refresh tokens, RBAC, rate limits |
-| 3 | Content engine | Tracks > topics > questions, validated seed, solutions executed against their own tests |
-| 4 | JavaScript track | 8 concept, 23 coding |
-| 5 | Flashcards | 141 cards including a Cloud, Linux and Hosting topic |
-| 6 | REST API, Cloud, Linux & SSH, Hosting tracks | 36 concept questions |
-| 7 | Logic Building track | 10 pattern coding, 12 output prediction, 8 dry run |
-| 8 | DSA track | 27 coding questions across 5 topics |
-| 9 | React & React Native track | 35 questions including machine-coding rounds |
-| 10 | Node.js, SQL/PostgreSQL/MySQL, MongoDB tracks | 20, 36 and 16 questions |
-| 11 | Progress, streaks, spaced repetition, daily plan | Migration `0004_progress.sql`, `/progress/*`, Today page, dashboard progress bars |
-| 12 | Server-side grading | `POST /questions/:id/submit`, hidden tests never leaked, worker thread sandbox |
-| 13 | Optional AI feedback | `POST /questions/:id/feedback`, off unless `ANTHROPIC_API_KEY` is set |
+## Done
 
-Tests: 67 API tests and 13 frontend tests pass. The frontend production build succeeds.
+| Chunk | What |
+|---|---|
+| 1, 2, 3 | Backend skeleton, auth (bcrypt, JWT, rotating hashed refresh tokens, RBAC), content tables, API and verified seed |
+| 6R | React frontend (Vite): dashboard, lists, question pages, CodeMirror editor, hints, themes |
+| 8L | Logic Building: 10 pattern-printing coding, 12 output prediction, 8 dry run |
+| 8c | React, React Native and machine-coding concept questions (35) |
+| 8d | Node (core, backend, structure, Express, Fastify, NestJS: 92), SQL/PostgreSQL/MySQL (36), MongoDB (16) |
+| 4 | Progress, spaced repetition (SM-2 style), streaks, daily plan, Today page |
+| 7 | Server-side grading with hidden tests. Escape hardening done and covered by regression tests |
+| 9 | Optional AI feedback, using Anthropic (not Gemini), `POST /questions/:id/feedback` |
+| Extra | REST API, Cloud, Linux & SSH, Hosting tracks (36), flashcards for cloud, Linux and hosting |
 
-## Pending chunks
+## Partial
 
-### Planned for next (owner: project owner)
+| Chunk | What is missing |
+|---|---|
+| 0 | Resume vs code check: SlotsyncApi and the Vistora frontend mutex are not read yet |
+| 4 | "Gate the coding solution on an attempt" is not built |
+| 8a | DSA has arrays, hashing, two pointers, sliding window and trees (27). Missing: stack and queue, linked lists, binary search, recursion and backtracking, graphs, sorting |
+| 8b | JavaScript depth: only 8 concept questions plus output prediction in Logic. Missing promises, call/apply/bind, prototypes, debounce and throttle, event delegation |
+| 8c | No wealth-app scenario questions |
 
-- **Environment setup.** Real `JWT_SECRET`, `CORS_ORIGINS`, `TRUST_PROXY`, optional `ANTHROPIC_API_KEY` for production.
-- **Database.** Create the hosted Turso database, set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, run `npm run seed` against it, create the first admin.
-- **Deployment.** Host the API and the frontend (set `VITE_API_BASE`), HTTPS, domain, health check monitoring, CI/CD.
+## Not started
 
-### Not started (nice to have)
+- 5: SQL practice engine (running SQL against a read-only sample database). SQL questions are theory only today.
+- 8e: Questions based on the real Vistora and SlotSync code, and AI-tools questions.
+- 10: Deploy: environment, Turso, Render, Vercel (owner's step).
 
-- Frontend tests for the Today page, the rating buttons and the Submit flow.
-- Show per-question status (solved, learning) in question lists.
-- Admin area to add and edit questions (today content is edited in files and seeded).
-- Password reset and email verification.
-- Container or microVM isolation for grading if the site is opened to the public.
-- More content: more DSA (graphs, dynamic programming, stacks, linked lists), SQL query-writing questions, more machine-coding exercises.
+## Other open items
+
+- Frontend tests for the Today page, rating buttons and Submit flow.
+- Per-question status (solved, learning) in question lists.
+- Admin area to add and edit questions, password reset, email verification.
 - Choose a license.
 
 ## Known limitations
 
-- Output-prediction and dry-run answers were checked by running the code where practical, but all content should get a human read before launch.
-- Tree questions use a heap-layout array (children of index i at 2i+1 and 2i+2), which differs from LeetCode's level-order format. The prompts explain it.
-- Spaced repetition is a simplified SM-2; intervals are in whole days (UTC).
+- `node:vm` is not a hard security boundary. For a public deployment, run the grader worker in a container with no network and no secrets.
+- Most content was written by AI agents and checked by validation and tests (and, for coding, by running the solutions). A human read is still needed before relying on it.
+- Tree questions use a heap-layout array, which differs from LeetCode's level-order format. The prompts explain it.
+- Spaced repetition is a simplified SM-2 with whole-day intervals in UTC.

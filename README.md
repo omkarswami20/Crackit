@@ -4,16 +4,16 @@
 
 Crackit is a self-hosted interview preparation platform for developers. Instead of reading answers, you type the solution, run the tests, and check your understanding of the concepts and full forms that interviewers expect you to say instantly.
 
-> Status: feature-complete for the planned roadmap. Remaining work is environment setup, database hosting and deployment. See [docs/STATUS.md](docs/STATUS.md) for what is done and what is pending.
+> Status: in active development, running locally. Most of the question bank, progress tracking and server-side grading are built. Environment setup, database hosting and deployment are not done yet, and some planned content is still missing (see the list below). Details are in [docs/STATUS.md](docs/STATUS.md).
 
 ## Features
 
 - **Manual coding practice.** Write a function in an in-browser editor, run the tests, get hints one at a time, and unlock the solution only when you decide to.
 - **Concept questions.** Think first, then reveal the answer, an example, a real use case and a common follow-up.
 - **Flashcards and full forms.** REST, JWT, CORS, ACID, DOM, SPA, MCP and more, with a plain-language meaning for each.
-- **Safe code execution.** Your code runs in a browser Web Worker with a timeout, never on the server, so an infinite loop cannot hurt anything.
+- **Two ways to run your code.** "Run tests" runs your code in a browser Web Worker with a timeout (quick, visible tests only). "Submit" sends it to the server, which grades it against every test including the hidden ones, in a worker thread with a time limit and a hardened `vm` context.
 - **Verified content.** Every coding solution is executed against its own test cases when the content is seeded. A wrong solution or test blocks the seed.
-- **Server-side grading.** Press Submit and the API runs your code against every test, including hidden ones, in a worker thread with a time limit. Hidden test data is never sent back.
+- **Hidden tests stay hidden.** The server reports only pass or fail for hidden tests, never their inputs or expected values.
 - **Progress, streaks and spaced repetition.** Rate how well you knew each answer; the API schedules the next review (SM-2 style), tracks your daily streak and builds a daily plan.
 - **Optional AI feedback** on written answers (off unless `ANTHROPIC_API_KEY` is set).
 - **Light and dark themes**, responsive layout for phone and desktop.
@@ -31,11 +31,11 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 | Logic Building | 10 pattern-printing coding questions, 12 output-prediction and 8 dry-run questions |
 | DSA | 27 coding questions: arrays, strings and hashing, two pointers, sliding window, trees |
 | React & React Native | 35 questions: basics, hooks, React Native, machine-coding rounds |
-| Node.js | 20 questions: event loop, async, streams, middleware, auth, production habits |
+| Node.js | 92 questions: core (10), backend (10), folder structure and architecture (14), Express (17), Fastify (28), NestJS (13) |
 | SQL, PostgreSQL & MySQL | 36 questions: SQL basics, indexes and transactions, PostgreSQL, MySQL |
 | MongoDB | 16 questions: basics, aggregation, indexing, schema design |
 
-Total: 12 tracks, 372 questions (60 coding with 295 test cases, 171 concept, 141 flashcards).
+Total: 12 tracks, 444 questions (60 coding with 295 test cases, 243 concept, 141 flashcards).
 
 ## Tech stack
 
@@ -158,7 +158,7 @@ All content routes require a logged-in user. Routes are versioned under `/api/v1
 - Refresh tokens are random values. Only their **SHA-256 hash** is stored, and they are **rotated atomically**. Reusing an old token is detected and revokes the whole login family.
 - Role-based access control: 401 when not logged in, 403 when not allowed. The role is read from the database on every request.
 - helmet headers, a CORS allow-list, global and stricter auth rate limits, request size limits, and error responses that never expose internals.
-- Submitted code runs in a worker thread (hard timeout, memory cap, empty environment) inside a vm context with string code generation disabled. This is good for a personal or small deployment. For a public service, also run grading in a container or microVM.
+- Submitted code is graded in a worker thread (hard timeout, memory cap, empty environment) inside a `vm` context with a null-prototype global and string code generation disabled. Arguments enter the VM as a JSON string and are parsed inside, so no host object is reachable. Regression tests try ten known escape routes. `node:vm` is still not a hard security boundary: **for a public deployment, run the grader worker in a container with no network and no secrets.**
 - Secrets live only in `.env` files, which are git-ignored.
 
 ## Content and seeding
@@ -173,15 +173,23 @@ It never touches user accounts or progress. Questions removed from the files are
 
 ## Roadmap
 
-Done:
+Built:
 
-- Logic building, DSA, React and React Native, Node, SQL/PostgreSQL/MySQL, MongoDB tracks
-- REST API, Cloud Computing, Linux and SSH, Hosting and Deployment tracks
+- Question bank across 12 tracks (JavaScript, Logic Building, DSA, React and React Native, Node.js with Express, Fastify and NestJS, SQL/PostgreSQL/MySQL, MongoDB, REST, Cloud, Linux and SSH, Hosting, flashcards)
 - Progress tracking, spaced repetition, streaks and a daily plan
 - Server-side grading with hidden tests
-- Optional AI feedback on written answers
+- Optional AI feedback on written answers (Anthropic)
 
-Still to do (see [docs/STATUS.md](docs/STATUS.md) for details): environment and database setup, deployment, then hardening and nice-to-haves.
+Not built yet:
+
+- Environment setup, hosted database (Turso) and deployment
+- Rest of the DSA bank (stack and queue, linked lists, binary search, recursion, graphs, sorting)
+- JavaScript depth (promises, call/apply/bind, prototypes, debounce, event delegation)
+- SQL practice engine that runs queries against a sample database (SQL questions are theory only today)
+- Questions based on real projects, and AI-tools questions
+- Gating the coding solution behind an attempt
+
+See [docs/STATUS.md](docs/STATUS.md) for the full list.
 
 ## License
 
