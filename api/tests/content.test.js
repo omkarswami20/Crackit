@@ -191,8 +191,8 @@ test('GET /tracks returns tracks with counts', async () => {
   assert.equal(flash.topicCount, 7);
   assert.equal(flash.questions.byType.flashcard, flash.questions.total);
   const js = tracks.find((x) => x.slug === 'javascript');
-  assert.equal(js.questions.byType.coding, 23);
-  assert.equal(js.questions.byType.concept, 8);
+  assert.equal(js.questions.byType.coding, 32);
+  assert.equal(js.questions.byType.concept, 24);
   await t.finish();
 });
 
@@ -200,7 +200,7 @@ test('GET /tracks/:slug lists topics; unknown slug is 404', async () => {
   const t = await setup();
   const ok = await t.get('/tracks/javascript');
   assert.equal(ok.statusCode, 200);
-  assert.deepEqual(ok.json().track.topics.map((x) => x.slug), ['basics', 'loops-and-logic', 'strings']);
+  assert.deepEqual(ok.json().track.topics.map((x) => x.slug), ['basics', 'loops-and-logic', 'strings', 'depth', 'depth-coding']);
   assert.equal((await t.get('/tracks/nope')).statusCode, 404);
   assert.equal((await t.get('/tracks/BAD SLUG!')).statusCode, 400);
   await t.finish();
@@ -210,7 +210,7 @@ test('GET /questions filters and paginates', async () => {
   const t = await setup();
 
   const coding = (await t.get('/questions?type=coding&track=javascript&limit=100')).json();
-  assert.equal(coding.total, 23);
+  assert.equal(coding.total, 32);
   assert.ok(coding.items.every((q) => q.type === 'coding'));
 
   const strings = (await t.get('/questions?track=javascript&topic=strings&limit=100')).json();

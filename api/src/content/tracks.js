@@ -21,6 +21,8 @@ const tracks = [
       { slug: 'basics', title: 'Basics (Concepts)', description: 'Variables, equality, loops and core ideas explained.' },
       { slug: 'loops-and-logic', title: 'Loops & Logic (Coding)', description: 'Manual coding with loops, conditions and numbers.' },
       { slug: 'strings', title: 'Strings (Coding)', description: 'Manual coding with strings and characters.' },
+      { slug: 'depth', title: 'Depth (Concepts)', description: 'Promises, this, call/apply/bind, prototypes, debounce, event delegation.' },
+      { slug: 'depth-coding', title: 'Depth (Coding)', description: 'Data-shaping utilities written by hand: flatten, clone, group, chunk.' },
     ],
   },
   {
@@ -79,6 +81,12 @@ const tracks = [
       { slug: 'two-pointers', title: 'Two Pointers', description: 'Sorted arrays, pairs, partitions.' },
       { slug: 'sliding-window', title: 'Sliding Window', description: 'Fixed and variable windows.' },
       { slug: 'trees', title: 'Trees', description: 'Binary trees given as level-order arrays.' },
+      { slug: 'stack-and-queue', title: 'Stack & Queue', description: 'LIFO, FIFO, matching brackets, monotonic stacks.' },
+      { slug: 'linked-lists', title: 'Linked Lists', description: 'Lists given as arrays: reverse, merge, cycles, middle.' },
+      { slug: 'binary-search', title: 'Binary Search', description: 'Sorted arrays, boundaries, search on the answer.' },
+      { slug: 'recursion', title: 'Recursion & Backtracking', description: 'Base case, subsets, permutations, combinations.' },
+      { slug: 'graphs', title: 'Graphs', description: 'Adjacency lists and grids with BFS and DFS.' },
+      { slug: 'sorting', title: 'Sorting', description: 'Write the classic sorts and use sorting to solve problems.' },
     ],
   },
   {

@@ -23,19 +23,19 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 | Track | Content |
 |---|---|
 | Flashcards & Full Forms | 141 cards across web, databases, JavaScript, security, engineering, cloud/Linux/hosting and AI terms |
-| JavaScript | 8 concept and 23 coding questions (loops, logic, strings) |
+| JavaScript | 24 concept and 32 coding questions (loops, logic, strings, promises, this, prototypes, debounce, data utilities) |
 | REST API | 10 concept questions: methods, status codes, URL design, pagination, security, caching, CORS |
 | Cloud Computing | 9 concept questions: IaaS/PaaS/SaaS, regions, AWS core services, scaling, serverless, IAM, Docker |
 | Linux & SSH | 9 concept questions: permissions, commands, pipes, systemd, users, SSH keys, tunnels, hardening |
 | Hosting & Deployment | 8 concept questions: hosting types, DNS, HTTPS, Nginx, secrets, CI/CD, VPS deploy, monitoring |
 | Logic Building | 10 pattern-printing coding questions, 12 output-prediction and 8 dry-run questions |
-| DSA | 27 coding questions: arrays, strings and hashing, two pointers, sliding window, trees |
+| DSA | 45 coding questions: arrays, strings and hashing, two pointers, sliding window, trees, stack and queue, linked lists, binary search, recursion, graphs, sorting |
 | React & React Native | 35 questions: basics, hooks, React Native, machine-coding rounds |
 | Node.js | 92 questions: core (10), backend (10), folder structure and architecture (14), Express (17), Fastify (28), NestJS (13) |
 | SQL, PostgreSQL & MySQL | 36 questions: SQL basics, indexes and transactions, PostgreSQL, MySQL |
 | MongoDB | 16 questions: basics, aggregation, indexing, schema design |
 
-Total: 12 tracks, 444 questions (60 coding with 295 test cases, 243 concept, 141 flashcards).
+Total: 12 tracks, 487 questions (87 coding with 458 test cases, 259 concept, 141 flashcards).
 
 ## Tech stack
 
@@ -183,8 +183,6 @@ Built:
 Not built yet:
 
 - Environment setup, hosted database (Turso) and deployment
-- Rest of the DSA bank (stack and queue, linked lists, binary search, recursion, graphs, sorting)
-- JavaScript depth (promises, call/apply/bind, prototypes, debounce, event delegation)
 - SQL practice engine that runs queries against a sample database (SQL questions are theory only today)
 - Questions based on real projects, and AI-tools questions
 - Gating the coding solution behind an attempt

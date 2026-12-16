@@ -1,8 +1,8 @@
 # Project status
 
-Last updated: 2026-12-11. The master plan is in `PROJECT_PLAN.md`. This file is a short summary.
+Last updated: 2026-12-11. The master plan is in `PROJECT_PLAN.md`. This file is a short summary. The plan for the next session (env, database, deploy) is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
-Numbers: 12 tracks, 42 topics, **444 questions** (60 coding with 295 test cases, 243 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Two local commits exist (`62f0a86`, `7ea1d06`); nothing is pushed or deployed.
+Numbers: 12 tracks, 50 topics, **487 questions** (87 coding with 458 test cases, 259 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Two local commits exist (`62f0a86`, `7ea1d06`); nothing is pushed or deployed.
 
 ## Done
 
@@ -24,8 +24,8 @@ Numbers: 12 tracks, 42 topics, **444 questions** (60 coding with 295 test cases,
 |---|---|
 | 0 | Resume vs code check: SlotsyncApi and the Vistora frontend mutex are not read yet |
 | 4 | "Gate the coding solution on an attempt" is not built |
-| 8a | DSA has arrays, hashing, two pointers, sliding window and trees (27). Missing: stack and queue, linked lists, binary search, recursion and backtracking, graphs, sorting |
-| 8b | JavaScript depth: only 8 concept questions plus output prediction in Logic. Missing promises, call/apply/bind, prototypes, debounce and throttle, event delegation |
+| 8a | DSA now has 45 questions across 11 topics (added stack/queue, linked lists, binary search, recursion, graphs, sorting: 3 each). More per topic can still be added |
+| 8b | JavaScript depth added: 16 concept questions (event loop, promises, this, call/apply/bind, prototypes, debounce, delegation and more) and 9 coding utilities. Concept code examples were checked by hand, not run |
 | 8c | No wealth-app scenario questions |
 
 ## Not started
