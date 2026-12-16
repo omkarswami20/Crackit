@@ -30,7 +30,9 @@ API variables (names from `api/src/config/env.js`, examples in `api/.env.example
 | `RATE_LIMIT_MAX`, `AUTH_RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW` | Defaults 120, 10, 1 minute |
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Optional. Leave the key empty to keep AI feedback off |
 
-Frontend variable: `VITE_API_BASE` (the deployed API URL), set in Vercel. See `web/.env.example`.
+Frontend (repo `crackit-web`): `VITE_API_BASE` (the deployed API URL), set in Vercel.
+
+**Update 2026-12-17:** Turso database is seeded and the API is live on Render (`https://crackit-api-txea.onrender.com`). The frontend moved to its own repo, `crackit-web`; deploy it on Vercel (root directory is the repo root, `vercel.json` handles SPA routing), then add its URL to `CORS_ORIGINS` on Render.
 
 ### 2. Database (Turso)
 
@@ -41,7 +43,7 @@ Frontend variable: `VITE_API_BASE` (the deployed API URL), set in Vercel. See `w
 ### 3. Deploy (API and Turso first, then the frontend)
 
 1. API on Render (free tier, a cold start of up to about a minute is accepted). Start command `npm start` in `api/`. Check `/health` and `/ready`.
-2. Frontend on Vercel (`web/`, build `npm run build`, output `dist`). Set `VITE_API_BASE`. Add the Vercel URL to `CORS_ORIGINS` on the API.
+2. Frontend on Vercel (repo `crackit-web`, build `npm run build`, output `dist`). Set `VITE_API_BASE`. Add the Vercel URL to `CORS_ORIGINS` on the API.
 3. Single-page app routing: make sure Vercel rewrites unknown paths to `index.html`.
 4. Smoke test: register, log in, open a question, rate a flashcard, Submit a coding answer.
 

@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-11. The master plan is in `PROJECT_PLAN.md`. This file is a short summary. The plan for the next session (env, database, deploy) is in [NEXT_STEPS.md](NEXT_STEPS.md).
+Last updated: 2026-12-11. The frontend now lives in its own repo, [crackit-web](https://github.com/omkarswami20/crackit-web) (this repo is the API). The master plan is in `PROJECT_PLAN.md`. This file is a short summary. The plan for the next session (env, database, deploy) is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 Numbers: 12 tracks, 50 topics, **487 questions** (87 coding with 458 test cases, 259 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Two local commits exist (`62f0a86`, `7ea1d06`); nothing is pushed or deployed.
 

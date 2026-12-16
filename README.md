@@ -50,9 +50,8 @@ Total: 12 tracks, 487 questions (87 coding with 458 test cases, 259 concept, 141
 ## Architecture
 
 ```
-crackit/
-  api/    Fastify backend: content, auth, progress logic
-  web/    React frontend
+Crackit (this repo)   api/   Fastify backend: content, auth, progress logic
+crackit-web           React frontend: https://github.com/omkarswami20/crackit-web
 ```
 
 The frontend is intentionally **thin**. It only draws what the API returns. All content, rules and security live in the backend, so the frontend could be rewritten with a different framework without touching the API.
@@ -86,13 +85,7 @@ npm run dev                 # http://localhost:7777
 
 ### 2. Frontend
 
-```bash
-cd web
-npm install
-npm run dev                 # http://localhost:5050
-```
-
-The frontend talks to `http://localhost:7777` by default. Override it with `VITE_API_BASE` (see `web/.env.example`).
+The frontend lives in its own repo, [crackit-web](https://github.com/omkarswami20/crackit-web). Clone it and run `npm install` then `npm run dev` (http://localhost:5050). It talks to `http://localhost:7777` by default. Override it with `VITE_API_BASE`.
 
 Open http://localhost:5050 and register an account.
 
@@ -118,13 +111,7 @@ Admins can only be created from the server side. Registering through the API alw
 | `npm run create-admin` | Create or promote an admin from environment variables |
 | `npm test` | Run the API tests |
 
-**Frontend (`web/`)**
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server on port 5050 |
-| `npm run build` | Production build |
-| `npm test` | Run the frontend tests |
+**Frontend:** see the scripts in the [crackit-web](https://github.com/omkarswami20/crackit-web) repo.
 
 ## API overview
 

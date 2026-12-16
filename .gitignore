@@ -10,6 +10,6 @@ dist/
 
 # Personal planning notes and unused files: kept locally, never published
 PROJECT_PLAN.md
-lib/
+/lib/
 
 *.log
