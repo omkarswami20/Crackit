@@ -18,6 +18,7 @@ const tracks = [
     title: 'JavaScript',
     description: 'Write it yourself: loops, basics and strings from the ground up.',
     topics: [
+      { slug: 'warm-up', title: 'Warm-up (Coding)', description: 'Start here. Tiny problems, one idea each: functions, conditions, loops and arrays.' },
       { slug: 'basics', title: 'Basics (Concepts)', description: 'Variables, equality, loops and core ideas explained.' },
       { slug: 'loops-and-logic', title: 'Loops & Logic (Coding)', description: 'Manual coding with loops, conditions and numbers.' },
       { slug: 'strings', title: 'Strings (Coding)', description: 'Manual coding with strings and characters.' },

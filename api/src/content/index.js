@@ -7,6 +7,7 @@ const { tracks } = require('./tracks');
 
 const questionFiles = [
   require('./flashcards'),
+  require('./js-warmup'),
   require('./js-concepts'),
   require('./js-loops'),
   require('./js-strings'),

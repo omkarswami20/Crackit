@@ -8,7 +8,7 @@ https://github.com/omkarswami20/crackit-web (see its `docs/` folder).
 | Part | Where | State |
 |---|---|---|
 | API (this repo) | https://crackit-api-txea.onrender.com (Render free tier) | Live. `/health` and `/ready` return 200 |
-| Database | Turso database `crackit` (aws-ap-northeast-1) | Seeded: 12 tracks, 50 topics, 487 questions |
+| Database | Turso database `crackit` (aws-ap-northeast-1) | Seeded: 12 tracks, 51 topics, 513 questions |
 | Frontend | https://crackit-web-alpha.vercel.app (Vercel) | Deployed from `crackit-web` `main`. **Login is blocked until CORS is fixed (below)** |
 | Admin | One admin and one normal study account exist in Turso | Credentials are not stored in the repo |
 

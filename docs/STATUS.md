@@ -2,13 +2,13 @@
 
 Last updated: 2026-12-17. The frontend now lives in its own repo, [crackit-web](https://github.com/omkarswami20/crackit-web) (this repo is the API). The master plan is in `PROJECT_PLAN.md`. This file is a short summary. The plan for the next session (env, database, deploy) is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
-Numbers: 12 tracks, 50 topics, **487 questions** (87 coding with 458 test cases, 259 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Pushed to GitHub. The API is live on Render with a Turso database. The frontend is live on Vercel (its own repo, `crackit-web`); login there needs the CORS fix in `docs/NEXT_STEPS.md`.
+Numbers: 12 tracks, 51 topics, **513 questions** (113 coding, 259 concept, 141 flashcards). **72 API tests and 13 frontend tests pass.** The frontend production build succeeds. Pushed to GitHub. The API is live on Render with a Turso database. The frontend is live on Vercel (its own repo, `crackit-web`); login there needs the CORS fix in `docs/NEXT_STEPS.md`.
 
 ## Deployment
 
 | Part | State |
 |---|---|
-| Database | Turso `crackit`, seeded with 487 questions |
+| Database | Turso `crackit`, seeded with 513 questions |
 | API | https://crackit-api-txea.onrender.com on Render (free tier, cold starts up to a minute) |
 | Frontend | https://crackit-web-alpha.vercel.app on Vercel, repo `crackit-web` |
 | Open | `CORS_ORIGINS` on Render must include the Vercel URL; rotate the Turso token, JWT secret and passwords that were shared in chat |
