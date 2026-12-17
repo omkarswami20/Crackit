@@ -1,6 +1,6 @@
 # Next steps (handoff for the next session)
 
-Written: 2026-12-17 (end of day). Read this first, then `docs/STATUS.md`. The frontend has its own repo with its own docs:
+Written: 2026-12-17, updated 2026-12-18. Read this first, then `docs/STATUS.md`. The frontend has its own repo with its own docs:
 https://github.com/omkarswami20/crackit-web (see its `docs/` folder).
 
 ## Where things stand
@@ -8,17 +8,18 @@ https://github.com/omkarswami20/crackit-web (see its `docs/` folder).
 | Part | Where | State |
 |---|---|---|
 | API (this repo) | https://crackit-api-txea.onrender.com (Render free tier) | Live. `/health` and `/ready` return 200 |
-| Database | Turso database `crackit` (aws-ap-northeast-1) | Seeded: 12 tracks, 51 topics, 513 questions |
-| Frontend | https://crackit-web-alpha.vercel.app (Vercel) | Deployed from `crackit-web` `main`. **Login is blocked until CORS is fixed (below)** |
+| Database | Turso database `crackit` (aws-ap-northeast-1) | Seeded on 2026-12-18: 12 tracks, 51 topics, 513 questions (400 theory questions with interview answers, 26 new warm-up coding questions) |
+| Frontend | https://crackit-web-alpha.vercel.app (Vercel) | Deployed from `crackit-web` `main`. Redesigned UI, grouped practice pages, interview answer layout. Login works |
 | Admin | One admin and one normal study account exist in Turso | Credentials are not stored in the repo |
 
-- Tests: API 72 pass. Frontend 46 pass (in the `crackit-web` repo).
+- Tests: API 76 pass. Frontend 50 pass (in the `crackit-web` repo).
 - The API was smoke tested against the live URL: register, login, tracks, hint, correct submit (passes), wrong submit (fails), hidden tests reveal only pass or fail, flashcard review, progress, 401 without a token.
 - The frontend and the API are separate repos. This repo contains only `api/` and `docs/`.
 
 ## Pending, in order
 
-### 1. Fix CORS on Render (blocks login on the Vercel site)
+### 1. CORS on Render (done: login works on the Vercel site)
+Kept for reference.
 In Render, open the `crackit-api` service, then Environment, and set `CORS_ORIGINS` to (no spaces, no trailing slash):
 
 ```

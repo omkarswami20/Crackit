@@ -9,7 +9,8 @@ Crackit is a self-hosted interview preparation platform for developers. Instead 
 ## Features
 
 - **Manual coding practice.** Write a function in an in-browser editor, run the tests, get hints one at a time, and unlock the solution only when you decide to.
-- **Concept questions.** Think first, then reveal the answer, an example, a real use case and a common follow-up.
+- **Concept questions.** Think first, then reveal an interview-ready answer: what to say out loud (English), a Hinglish explanation, the basics underneath, follow-up questions with answers, and what not to say.
+- **Warm-up coding.** 26 very easy questions come first in the JavaScript track, to build confidence before loops, strings and DSA.
 - **Flashcards and full forms.** REST, JWT, CORS, ACID, DOM, SPA, MCP and more, with a plain-language meaning for each.
 - **Two ways to run your code.** "Run tests" runs your code in a browser Web Worker with a timeout (quick, visible tests only). "Submit" sends it to the server, which grades it against every test including the hidden ones, in a worker thread with a time limit and a hardened `vm` context.
 - **Verified content.** Every coding solution is executed against its own test cases when the content is seeded. A wrong solution or test blocks the seed.
