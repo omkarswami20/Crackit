@@ -40,8 +40,8 @@ async function seedContent(db, content) {
               short_answer, answer, example, use_case, follow_up,
               function_name, starter_code, constraints, approach, solution_code,
               explanation, time_complexity, space_complexity,
-              hints, tags, position, is_active
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+              hints, tags, position, interview, is_active
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
             ON CONFLICT(id) DO UPDATE SET
               topic_id = excluded.topic_id, type = excluded.type, difficulty = excluded.difficulty,
               title = excluded.title, prompt = excluded.prompt,
@@ -52,6 +52,7 @@ async function seedContent(db, content) {
               solution_code = excluded.solution_code, explanation = excluded.explanation,
               time_complexity = excluded.time_complexity, space_complexity = excluded.space_complexity,
               hints = excluded.hints, tags = excluded.tags, position = excluded.position,
+              interview = excluded.interview,
               is_active = 1, updated_at = datetime('now')`,
       args: [
         q.id,
@@ -76,6 +77,7 @@ async function seedContent(db, content) {
         JSON.stringify(q.hints ?? []),
         JSON.stringify(q.tags ?? []),
         position,
+        q.interview ? JSON.stringify(q.interview) : null,
       ],
     });
 

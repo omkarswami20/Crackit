@@ -12,7 +12,7 @@ test('migrations apply once and are safe to rerun', async () => {
   const db = createDb({ url });
 
   const first = await runMigrations(db);
-  assert.deepEqual(first, ['0001_baseline.sql', '0002_auth.sql', '0003_content.sql', '0004_progress.sql']);
+  assert.deepEqual(first, ['0001_baseline.sql', '0002_auth.sql', '0003_content.sql', '0004_progress.sql', '0005_interview.sql']);
 
   const second = await runMigrations(db);
   assert.deepEqual(second, []);

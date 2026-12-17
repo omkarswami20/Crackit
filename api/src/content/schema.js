@@ -17,12 +17,23 @@ const common = {
   tags: z.array(text(1)).default([]),
 };
 
+// The interview-ready answer: what to say out loud, a Hinglish explanation, the basics it rests on,
+// follow-up questions with answers, and weak answers to avoid.
+const interview = z.object({
+  say: text(30),
+  hinglish: text(30),
+  basics: z.array(text(5)).max(6).optional(),
+  followUps: z.array(z.object({ q: text(5), a: text(10) })).max(4).optional(),
+  avoid: z.array(text(5)).max(4).optional(),
+});
+
 const flashcard = z.object({
   type: z.literal('flashcard'),
   ...common,
   shortAnswer: text(1),
   answer: text(10),
   example: text(3).optional(),
+  interview: interview.optional(),
 });
 
 const concept = z.object({
@@ -33,6 +44,7 @@ const concept = z.object({
   example: text(10),
   useCase: text(10),
   followUp: text(10),
+  interview: interview.optional(),
 });
 
 const testCase = z.object({

@@ -160,6 +160,7 @@ function createContentRepository(db) {
         example: row.example,
         useCase: row.use_case,
         followUp: row.follow_up,
+        interview: parseJson(row.interview, null),
         functionName: row.function_name,
         starterCode: row.starter_code,
         constraints: row.constraints,

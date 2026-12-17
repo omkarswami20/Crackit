@@ -71,6 +71,7 @@ function createContentService({ repository }) {
           example: q.example,
           useCase: q.useCase,
           followUp: q.followUp,
+          interview: q.interview,
         };
       }
       return {

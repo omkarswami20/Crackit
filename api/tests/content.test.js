@@ -304,3 +304,38 @@ test('content size: required quantities are seeded', async () => {
   assert.ok(t.summary.testCases >= 100);
   await t.finish();
 });
+
+// ---------- interview answers ----------
+
+test('every concept and flashcard has a complete interview answer', () => {
+  const data = validateContent(loadContent(), { verifySolutions: false });
+  const missing = [];
+  for (const q of data.questions) {
+    if (q.type === 'coding') continue;
+    const i = q.interview;
+    if (!i) missing.push(q.id);
+    else if (q.type === 'concept' && !(i.basics?.length >= 3 && i.followUps?.length >= 2 && i.avoid?.length >= 2)) {
+      missing.push(`${q.id} (incomplete)`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('the answer endpoint returns the interview block, and coding answers do not have one', async () => {
+  const t = await setup();
+  const card = (await t.get('/questions/fc-rest/answer')).json();
+  assert.ok(card.interview.say.includes('REST'));
+  assert.ok(card.interview.hinglish.length > 20);
+  const coding = (await t.get('/questions/js-sum-to-n/answer')).json();
+  assert.ok(!('interview' in coding));
+  await t.finish();
+});
+
+test('a theory question without an interview block still validates and is allowed', () => {
+  const q = {
+    type: 'flashcard', id: 'fc-x', topic: 'flashcards/web-and-apis', difficulty: 'easy',
+    title: 'Term X', prompt: 'What is X?', shortAnswer: 'x', answer: 'x is the letter x.',
+  };
+  const { questions } = validateContent({ tracks: loadContent().tracks, questions: [q] }, { verifySolutions: false });
+  assert.equal(questions[0].interview, undefined);
+});
